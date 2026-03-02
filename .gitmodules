@@ -1,0 +1,4 @@
+[submodule "rIC3"]
+	path = rIC3
+	url = https://github.com/MATCHA-MIT/rIC3
+	branch = shd

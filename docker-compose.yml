@@ -1,0 +1,32 @@
+services:
+  dev-amd64:
+    image: wankupi/shd-lab-formal-verification:amd64
+    build:
+      context: .
+      dockerfile: Dockerfile.amd64
+    platform: linux/amd64
+    volumes:
+      - .:/workspace
+      - shd-lab-fv-cargo-registry:/root/.cargo/registry
+      - shd-lab-fv-cargo-git:/root/.cargo/git
+    working_dir: /workspace
+    tty: true
+    stdin_open: true
+
+  dev-arm64:
+    image: wankupi/shd-lab-formal-verification:arm64
+    build:
+      context: .
+      dockerfile: Dockerfile.arm64
+    platform: linux/arm64
+    volumes:
+      - .:/workspace
+      - shd-lab-fv-cargo-registry:/root/.cargo/registry
+      - shd-lab-fv-cargo-git:/root/.cargo/git
+    working_dir: /workspace
+    tty: true
+    stdin_open: true
+
+volumes:
+  shd-lab-fv-cargo-registry:
+  shd-lab-fv-cargo-git:

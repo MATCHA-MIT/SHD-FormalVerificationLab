@@ -1,0 +1,13 @@
+FROM archlinux:latest
+RUN pacman -Syu --noconfirm \
+    git cmake make gcc which \
+    python python-pip python-click python-typer \
+    yosys \
+    verilator iverilog \
+    riscv64-linux-gnu-gcc \
+    rustup \
+    vim \
+    && pacman -Scc --noconfirm
+RUN rustup default nightly
+RUN git config --global --add safe.directory '*'
+ENTRYPOINT ["/bin/bash"]

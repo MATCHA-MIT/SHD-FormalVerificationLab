@@ -1,0 +1,29 @@
+FROM ubuntu:24.04 AS build-yosys
+RUN apt update && apt install -y \
+    gawk git make python3 lld bison \
+    flex libffi-dev libfl-dev libreadline-dev \
+    pkg-config tcl-dev zlib1g-dev graphviz xdot \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /root
+RUN git clone --recurse-submodules https://github.com/YosysHQ/yosys.git && cd yosys \
+    && git checkout v0.54 \
+    && git submodule update --init --recursive \
+    && make CONFIG=gcc PREFIX=/usr -j 4 \
+    && make install CONFIG=gcc DESTDIR=/root/dest PREFIX=/usr
+
+FROM ubuntu:24.04 AS dev
+RUN apt update && apt install -y \
+    curl build-essential git cmake zlib1g-dev pkg-config libssl-dev \
+    python3 python3-pip python-is-python3 python3-click python3-typer \
+    tcl-dev \
+    binutils-riscv64-linux-gnu \
+    verilator iverilog \
+    vim \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+RUN curl https://sh.rustup.rs -sSf | sh -s -- -y --default-toolchain nightly
+COPY --from=build-yosys /root/dest/ /
+ENV PATH="/root/.cargo/bin:${PATH}"
+RUN git config --global --add safe.directory '*'
+ENTRYPOINT ["/bin/bash"]

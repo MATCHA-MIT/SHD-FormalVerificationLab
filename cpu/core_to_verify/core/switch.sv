@@ -1,0 +1,8 @@
+`ifndef SWITCH_SV
+`define SWITCH_SV
+
+`define MITSHD_LAB7_ENABLE_ALU_GLITCH
+
+`define MITSHD_LAB7_ENABLE_BACKDOOR
+
+`endif // SWITCH_SV
